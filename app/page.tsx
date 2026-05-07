@@ -209,9 +209,10 @@ export default function Home() {
                     <div className="text-right">
                       <div className="text-xs text-gray-400">Ends at {format12Hour((() => {
                         const [h, m] = cls.time.split(':').map(Number);
-                        const end = new Date();
-                        end.setHours(h, m + (cls.duration / 60), (cls.duration % 60), 0);
-                        return `${end.getHours().toString().padStart(2, '0')}:${end.getMinutes().toString().padStart(2, '0')}`;
+                        const totalMinutes = h * 60 + m + cls.duration;
+                        const endHours = Math.floor(totalMinutes / 60);
+                        const endMinutes = totalMinutes % 60;
+                        return `${endHours.toString().padStart(2, '0')}:${endMinutes.toString().padStart(2, '0')}`;
                       })())}</div>
                     </div>
                   </div>
@@ -222,7 +223,7 @@ export default function Home() {
         </div>
 
         <footer className="mt-8 text-center text-gray-500 text-sm">
-          Schedule stored locally in your browser. Edit anytime.
+          Developed by Arnab - BCA Department @Mahishadal Raj College
         </footer>
       </div>
 
